@@ -27,6 +27,16 @@ public class Luchador implements Imprimible
     public Luchador(String nombre, int puntosVida, Inventario inventario)
     {
         // TODO Ejercicio 3.1
+        this.nombre = nombre;
+        this.puntosVida = puntosVida;
+        if (this.puntosVida < 0) {
+            setPuntosVida(0);
+        }
+        this.inventario = inventario;
+        if (inventario == null) {
+            setInventario(new Inventario());
+        }
+        totalLuchadores++;
     }
 
     /**
@@ -39,6 +49,7 @@ public class Luchador implements Imprimible
     public Luchador(String nombre, int puntosVida)
     {
         // TODO Ejercicio 3.1
+        this(nombre, puntosVida, new Inventario());
     }
 
     /**
